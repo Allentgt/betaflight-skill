@@ -1,0 +1,61 @@
+{
+  "skill_name": "betaflight-configurator",
+  "evals": [
+    {
+      "id": 1,
+      "name": "beginner-first-time-setup",
+      "prompt": "I just got a SpeedyBee F405 V3 flight controller and I've never set up Betaflight before. How do I get started?",
+      "expected_output": "Step-by-step setup guide starting with cloud build/firmware flashing, full chip erase warning, and Configurator tab walkthrough order. Beginner-friendly tone with safety warnings.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "config-analysis-critical-issues",
+      "prompt": "Here's my diff all, can you check if anything is wrong?\n\ndiff all\n# Betaflight / STM32F7X2 4.5.0\nfeature -VBAT\nfeature -CURRENT_METER\nset serialrx_provider = SBUS\nset failsafe_procedure = DROP\nset failsafe_delay = 0\nset dshot_bidir = ON\nset rpm_filter_harmonics = 3\nset pid_process_denom = 8",
+      "expected_output": "Config analysis with Critical warnings: no battery monitoring, failsafe_delay = 0 (instant failsafe), pid_process_denom = 8 (too high). Warnings: SBUS without serialrx_inverted check. Provides exact CLI fix commands.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "troubleshooting-wont-arm",
+      "prompt": "My quad won't arm. I press the arm switch and nothing happens. What should I check?",
+      "expected_output": "Diagnostic workflow: run 'status' to check arming disable flags, check receiver connection, verify arm switch AUX assignment, check throttle position. Provides step-by-step troubleshooting tree.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "pid-tuning-freestyle-5inch",
+      "prompt": "How do I tune PID on my 5-inch freestyle quad? I'm intermediate level, comfortable with CLI.",
+      "expected_output": "Manual PID tuning workflow with P→D→I→Feedforward sequence. Starting point values for 5\" freestyle. Blackbox tuning guidance. No excessive beginner warnings since user is intermediate.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "elrs-receiver-setup",
+      "prompt": "How do I set up an ELRS receiver on Betaflight 4.5?",
+      "expected_output": "Hardware setup: UART assignment, serialrx_provider = CRSF, baud rate, binding procedure. Step-by-step with CLI commands and Configurator tab references.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "rpm-filtering-setup",
+      "prompt": "I have BLHeli_32 ESCs on my quad. Should I enable RPM filtering and how?",
+      "expected_output": "Yes, highly recommended. Setup: dshot_bidir = ON, motor_poles = 14, verify RPM filtering active. Explains benefits and requirements. References filter tuning workflow.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "cinematic-rates-setup",
+      "prompt": "What rates should I use for smooth cinematic flying on a 7-inch long-range build?",
+      "expected_output": "Cinematic rate recommendations: lower RC Rate (~0.80), lower Super Rate (~0.55), higher Expo (~0.45). Explains why these values produce smoother flight. RC smoothing recommendations.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "failsafe-gps-rescue-config",
+      "prompt": "How do I configure failsafe with GPS Rescue? I have a GPS module connected.",
+      "expected_output": "Failsafe procedure setup with GPS-RESCUE, GPS Rescue parameters (min_sats, initial_alt, angle, ground_speed, throttle_hover), AUX switch assignment, safety warnings about testing close to home first.",
+      "files": []
+    }
+  ]
+}
